@@ -1,0 +1,1783 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>爆炸地震學｜梁文宗老師專題演講紀錄與心得</title>
+  <meta name="description" content="臺北市立大學 地球物理通論 專題演講紀錄與心得：梁文宗研究技師主講「爆炸地震學」，涵蓋法醫地震學、北韓核試爆觀測、TAIGER 炸測實驗與 2014 高雄氣爆 PGV 衰減應用。" />
+  <style>
+    :root {
+      --bg: #f6f4ef;
+      --surface: #ffffff;
+      --surface-alt: #efece4;
+      --ink: #1a2228;
+      --ink-muted: #52606d;
+      --border: #ddd7cb;
+      --navy: #1b3650;
+      --navy-soft: #e6ecf2;
+      --accent: #c2412c;
+      --accent-soft: #faeae7;
+      --teal: #1d7868;
+      --teal-soft: #e3f2ee;
+      --amber: #b47218;
+      --amber-soft: #fcf3e3;
+      --hero-bg: #12212e;
+      --hero-surface: #1b2f40;
+      --hero-ink: #f4f1ea;
+      --hero-muted: #b0c0ce;
+      --crust-fill: #e6ecf2;
+      --crust-stroke: #9eb0c0;
+      --mantle-fill: #d3d8dc;
+      --mantle-stroke: #8595a5;
+      --mantle-ink: #3b4856;
+      --shadow: 0 8px 28px rgba(20, 32, 42, 0.06);
+      --radius: 14px;
+      --radius-sm: 8px;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      --sans: "Noto Sans TC", "PingFang TC", "Microsoft JhengHei", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0f161d;
+      --surface: #17222c;
+      --surface-alt: #1e2d3a;
+      --ink: #eae6de;
+      --ink-muted: #9eb0c0;
+      --border: #2a3c4c;
+      --navy: #76b0e4;
+      --navy-soft: #1d3145;
+      --accent: #e4715c;
+      --accent-soft: #3a211e;
+      --teal: #4fc1ab;
+      --teal-soft: #17342f;
+      --amber: #e3a74a;
+      --amber-soft: #352a19;
+      --hero-bg: #0a1016;
+      --hero-surface: #14202b;
+      --crust-fill: #1b2d3e;
+      --crust-stroke: #385068;
+      --mantle-fill: #13202b;
+      --mantle-stroke: #2c4052;
+      --mantle-ink: #a6b9c9;
+      --shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.72;
+      font-size: 16px;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a { color: var(--navy); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    code, .mono { font-family: var(--mono); }
+
+    /* Top Reading Progress Bar */
+    #progress-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      background: linear-gradient(90deg, var(--accent), var(--amber), var(--teal));
+      z-index: 1000;
+      transition: width 0.08s linear;
+    }
+
+    /* Sticky Navbar */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 900;
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 0.72rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      color: var(--ink);
+      font-size: 0.96rem;
+      white-space: nowrap;
+    }
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--accent);
+      box-shadow: 0 0 0 4px var(--accent-soft);
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 0.25rem;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-links::-webkit-scrollbar { display: none; }
+    .nav-links a {
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 0.35rem 0.65rem;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: background 0.15s, color 0.15s;
+    }
+    .nav-links a:hover, .nav-links a.active {
+      background: var(--navy-soft);
+      color: var(--navy);
+      text-decoration: none;
+    }
+    .theme-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      padding: 0.35rem 0.75rem;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      cursor: pointer;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+    .theme-btn:hover { border-color: var(--navy); }
+
+    /* Hero Banner */
+    .hero {
+      position: relative;
+      background: var(--hero-bg);
+      color: var(--hero-ink);
+      overflow: hidden;
+      padding: 4.5rem 1.25rem 3.5rem;
+      border-bottom: 4px solid var(--accent);
+    }
+    .hero-wave-bg {
+      position: absolute;
+      inset: 0;
+      opacity: 0.22;
+      pointer-events: none;
+      display: flex;
+      align-items: flex-end;
+    }
+    .hero-wave-bg svg { width: 100%; height: 220px; }
+    .seismo-path {
+      stroke-dasharray: 2400;
+      stroke-dashoffset: 2400;
+      animation: traceWave 5.5s ease-out forwards;
+    }
+    @keyframes traceWave {
+      to { stroke-dashoffset: 0; }
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 1;
+      max-width: 1120px;
+      margin: 0 auto;
+    }
+    .kicker {
+      display: inline-block;
+      font-size: 0.78rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #f3b5a7;
+      background: rgba(194, 65, 44, 0.2);
+      border: 1px solid rgba(224, 106, 85, 0.38);
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      margin-bottom: 1.1rem;
+      font-weight: 600;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 4.6vw, 3.4rem);
+      line-height: 1.15;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 0.65rem;
+    }
+    .hero-sub {
+      font-size: clamp(1.02rem, 1.8vw, 1.22rem);
+      color: var(--hero-muted);
+      max-width: 720px;
+      margin-bottom: 0.45rem;
+    }
+    .hero-topic {
+      font-size: 0.94rem;
+      color: #8eb2d0;
+      margin-bottom: 1.8rem;
+    }
+    .meta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-bottom: 2rem;
+    }
+    .meta-pill {
+      font-size: 0.84rem;
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 0.3rem 0.78rem;
+      border-radius: 999px;
+      color: var(--hero-ink);
+    }
+    .people-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1rem;
+      max-width: 680px;
+    }
+    .person-card {
+      background: var(--hero-surface);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: var(--radius-sm);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .avatar.rec { background: var(--teal); }
+    .person-role { font-size: 0.74rem; color: var(--hero-muted); letter-spacing: 0.05em; }
+    .person-name { font-size: 0.98rem; font-weight: 700; color: var(--hero-ink); }
+    .person-org { font-size: 0.82rem; color: #b9cada; }
+
+    /* Main Container */
+    main {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 2.5rem 1.25rem 4rem;
+    }
+    section { margin-bottom: 4rem; scroll-margin-top: 76px; }
+    .sec-label {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+    }
+    h2.sec-title {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      font-weight: 800;
+      margin-bottom: 0.65rem;
+      color: var(--ink);
+    }
+    .sec-intro {
+      color: var(--ink-muted);
+      max-width: 780px;
+      margin-bottom: 1.65rem;
+    }
+
+    /* Notice Banner */
+    .notice-box {
+      background: var(--amber-soft);
+      border-left: 4px solid var(--amber);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.95rem 1.2rem;
+      font-size: 0.9rem;
+      color: var(--ink);
+      margin-bottom: 2rem;
+    }
+    .notice-box strong { color: var(--amber); }
+
+    /* Grids & Cards */
+    .grid-4 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 1rem;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 1.2rem;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.3rem 1.35rem;
+      box-shadow: var(--shadow);
+    }
+    .card-tag {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 0.08em;
+      margin-bottom: 0.45rem;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 0.45rem;
+    }
+    .card p { font-size: 0.92rem; color: var(--ink-muted); }
+
+    .kpi-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+      gap: 1rem;
+      margin-top: 1.25rem;
+    }
+    .kpi {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.15rem;
+    }
+    .kpi-val {
+      font-family: var(--mono);
+      font-size: 1.55rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1.2;
+    }
+    .kpi-lbl { font-size: 0.88rem; font-weight: 700; margin-top: 0.15rem; }
+    .kpi-sub { font-size: 0.78rem; color: var(--ink-muted); }
+
+    /* Chapter TOC Pills */
+    .toc-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 2rem;
+    }
+    .toc-pill {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 0.4rem 0.9rem;
+      font-size: 0.86rem;
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      gap: 0.45rem;
+      font-weight: 500;
+    }
+    .toc-pill span {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .toc-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      text-decoration: none;
+    }
+
+    /* Chapter Blocks */
+    .chapter {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.85rem;
+      margin-bottom: 1.75rem;
+      box-shadow: var(--shadow);
+      scroll-margin-top: 80px;
+    }
+    .chap-head {
+      display: flex;
+      align-items: baseline;
+      gap: 0.9rem;
+      border-bottom: 2px solid var(--surface-alt);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .chap-num {
+      font-family: var(--mono);
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--accent);
+      line-height: 1;
+    }
+    .chap-title { font-size: 1.35rem; font-weight: 800; }
+    .chap-en {
+      font-size: 0.82rem;
+      color: var(--ink-muted);
+      font-family: var(--mono);
+      margin-left: auto;
+    }
+    .chapter h4 {
+      font-size: 1.04rem;
+      color: var(--navy);
+      margin: 1.45rem 0 0.6rem;
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+    }
+    .chapter h4::before {
+      content: "";
+      width: 4px;
+      height: 15px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .chapter p { margin-bottom: 0.7rem; font-size: 0.95rem; }
+    .callout {
+      background: var(--navy-soft);
+      border-left: 4px solid var(--navy);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      padding: 0.85rem 1.1rem;
+      margin: 0.9rem 0 1.1rem;
+      font-size: 0.93rem;
+    }
+    .formula-box {
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem 1.25rem;
+      text-align: center;
+      font-family: var(--mono);
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--navy);
+      margin: 1rem 0;
+      overflow-x: auto;
+    }
+    .formula-cap {
+      font-family: var(--sans);
+      font-size: 0.82rem;
+      font-weight: 400;
+      color: var(--ink-muted);
+      margin-top: 0.35rem;
+    }
+
+    /* Source Chips */
+    .source-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 0.65rem;
+      margin: 0.7rem 0 1rem;
+    }
+    .source-chip {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.65rem 0.8rem;
+    }
+    .source-chip .zh { font-weight: 700; font-size: 0.9rem; display: block; }
+    .source-chip .en { font-size: 0.74rem; color: var(--ink-muted); font-family: var(--mono); }
+
+    /* Case Timeline */
+    .case-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 0.85rem;
+      margin-top: 0.6rem;
+    }
+    .case-card {
+      background: var(--surface-alt);
+      border-top: 3px solid var(--navy);
+      border-radius: 0 0 var(--radius-sm) var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+    }
+    .case-year {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--accent);
+    }
+    .case-title { font-size: 0.94rem; font-weight: 700; margin: 0.2rem 0 0.3rem; }
+    .case-desc { font-size: 0.85rem; color: var(--ink-muted); line-height: 1.55; }
+
+    /* Horizontal Bar Chart */
+    .bar-chart { margin: 0.9rem 0; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 74px 1fr 56px;
+      align-items: center;
+      gap: 0.7rem;
+      margin-bottom: 0.48rem;
+      font-size: 0.88rem;
+    }
+    .bar-label { font-weight: 600; text-align: right; }
+    .bar-track {
+      height: 18px;
+      background: var(--surface);
+      border-radius: 4px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .bar-fill {
+      height: 100%;
+      background: var(--navy);
+      border-radius: 3px;
+    }
+    .bar-fill.nk { background: var(--accent); }
+    .bar-val { font-family: var(--mono); font-size: 0.83rem; font-weight: 700; }
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; margin: 0.9rem 0 1.1rem; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.9rem;
+    }
+    th, td {
+      padding: 0.6rem 0.8rem;
+      text-align: left;
+      border-bottom: 1px solid var(--border);
+    }
+    th {
+      background: var(--surface-alt);
+      font-weight: 700;
+      font-size: 0.83rem;
+      color: var(--navy);
+    }
+    tr.row-highlight { background: var(--accent-soft); }
+    tr.dim-row { opacity: 0.35; }
+    .badge {
+      display: inline-block;
+      padding: 0.14rem 0.5rem;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      font-family: var(--mono);
+    }
+    .badge-n { background: var(--navy-soft); color: var(--navy); }
+    .badge-s { background: var(--teal-soft); color: var(--teal); }
+
+    /* Chart Wrappers */
+    .svg-box {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 1rem;
+      margin: 0.9rem 0 1.2rem;
+    }
+    .svg-box svg { width: 100%; height: auto; display: block; }
+    .svg-cap {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+      margin-top: 0.5rem;
+      text-align: center;
+    }
+    .shot-pt:focus { outline: none; }
+    .shot-pt:focus circle, .shot-pt:hover circle {
+      stroke: var(--amber);
+      stroke-width: 2.6;
+    }
+
+    /* Filter Buttons */
+    .filter-bar {
+      display: flex;
+      gap: 0.5rem;
+      flex-wrap: wrap;
+      margin: 0.6rem 0 0.85rem;
+    }
+    .pill-btn {
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      padding: 0.32rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.83rem;
+      font-weight: 600;
+      cursor: pointer;
+      font-family: inherit;
+    }
+    .pill-btn.active {
+      background: var(--navy);
+      color: var(--surface);
+      border-color: var(--navy);
+    }
+
+    /* 5-angle Grid */
+    .angle-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 0.8rem;
+      margin-top: 0.6rem;
+    }
+    .angle-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 0.95rem;
+    }
+    .angle-card .code {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--teal);
+      font-weight: 800;
+    }
+    .angle-card h5 { font-size: 0.95rem; margin: 0.15rem 0 0.3rem; }
+    .angle-card p { font-size: 0.84rem; color: var(--ink-muted); margin: 0; line-height: 1.55; }
+
+    /* Ordered Steps */
+    .steps { counter-reset: st; list-style: none; margin: 0.6rem 0 1rem; }
+    .steps li {
+      position: relative;
+      padding: 0.6rem 0.75rem 0.6rem 2.7rem;
+      margin-bottom: 0.5rem;
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      font-size: 0.91rem;
+    }
+    .steps li::before {
+      counter-increment: st;
+      content: counter(st);
+      position: absolute;
+      left: 0.75rem;
+      top: 0.62rem;
+      width: 1.45rem;
+      height: 1.45rem;
+      border-radius: 50%;
+      background: var(--navy);
+      color: var(--surface);
+      font-size: 0.78rem;
+      font-weight: 700;
+      display: grid;
+      place-items: center;
+      font-family: var(--mono);
+    }
+
+    /* Interactive Tools */
+    .tool-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 1.25rem;
+    }
+    .slider-group { margin-bottom: 0.85rem; }
+    .slider-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    input[type="range"] { width: 100%; accent-color: var(--accent); }
+    input[type="number"] {
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-family: var(--mono);
+      font-size: 0.98rem;
+    }
+    .verdict {
+      margin-top: 0.8rem;
+      padding: 0.7rem 0.9rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .verdict.exp { background: var(--accent-soft); color: var(--accent); border: 1px solid var(--accent); }
+    .verdict.eq { background: var(--teal-soft); color: var(--teal); border: 1px solid var(--teal); }
+    .preset-row { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0.6rem 0 1rem; }
+    .preset-btn {
+      font-family: var(--mono);
+      font-size: 0.76rem;
+      padding: 0.25rem 0.55rem;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      cursor: pointer;
+    }
+    .preset-btn:hover { border-color: var(--navy); }
+    .calc-out {
+      background: var(--surface-alt);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1rem;
+      display: grid;
+      gap: 0.45rem;
+      font-size: 0.89rem;
+    }
+    .calc-row { display: flex; justify-content: space-between; gap: 0.5rem; }
+    .calc-row span:last-child { font-family: var(--mono); font-weight: 700; color: var(--navy); white-space: nowrap; }
+
+    /* Quiz */
+    .quiz-item {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+    }
+    .quiz-q { font-weight: 700; margin-bottom: 0.75rem; font-size: 0.97rem; }
+    .quiz-opts { display: grid; gap: 0.45rem; }
+    .quiz-opt {
+      text-align: left;
+      padding: 0.6rem 0.85rem;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--ink);
+      font-size: 0.9rem;
+      cursor: pointer;
+      font-family: inherit;
+      transition: border-color 0.15s, background 0.15s;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--navy); }
+    .quiz-opt.correct { background: var(--teal-soft); border-color: var(--teal); color: var(--teal); font-weight: 700; }
+    .quiz-opt.wrong { background: var(--accent-soft); border-color: var(--accent); color: var(--accent); }
+    .quiz-feedback {
+      margin-top: 0.6rem;
+      font-size: 0.86rem;
+      color: var(--ink-muted);
+      display: none;
+    }
+    .quiz-feedback.show { display: block; }
+    .quiz-score-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      background: var(--navy-soft);
+      border-radius: var(--radius-sm);
+      padding: 0.85rem 1.15rem;
+      margin-top: 1rem;
+      font-weight: 700;
+    }
+
+    /* Reflection Essay */
+    .essay {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2.2rem clamp(1.3rem, 4vw, 2.8rem);
+      box-shadow: var(--shadow);
+    }
+    .essay-meta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1rem;
+      font-size: 0.84rem;
+      color: var(--ink-muted);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 0.85rem;
+      margin-bottom: 1.5rem;
+    }
+    .essay h3 {
+      font-size: 1.15rem;
+      color: var(--navy);
+      margin: 1.55rem 0 0.55rem;
+    }
+    .essay p {
+      font-size: 0.98rem;
+      line-height: 1.88;
+      margin-bottom: 1rem;
+      text-align: left;
+    }
+    .essay blockquote {
+      margin: 1.35rem 0;
+      padding: 0.95rem 1.25rem;
+      border-left: 4px solid var(--accent);
+      background: var(--accent-soft);
+      border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    /* References */
+    .ref-list { padding-left: 1.25rem; }
+    .ref-list li {
+      font-size: 0.88rem;
+      color: var(--ink-muted);
+      margin-bottom: 0.55rem;
+      line-height: 1.65;
+    }
+    .ref-list strong { color: var(--ink); }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.8rem 1.25rem;
+      text-align: center;
+      font-size: 0.83rem;
+      color: var(--ink-muted);
+      background: var(--surface);
+    }
+
+    @media (max-width: 680px) {
+      .chapter { padding: 1.3rem 1.05rem; }
+      .chap-en { margin-left: 0; width: 100%; }
+      .bar-row { grid-template-columns: 60px 1fr 48px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="progress-bar"></div>
+
+  <header class="navbar">
+    <div class="nav-inner">
+      <a class="brand" href="#top"><span class="brand-dot"></span>爆炸地震學｜演講紀錄</a>
+      <nav class="nav-links" aria-label="主導覽">
+        <a href="#overview">摘要</a>
+        <a href="#notes">演講紀錄</a>
+        <a href="#interactive">互動工具</a>
+        <a href="#quiz">小測驗</a>
+        <a href="#reflection">演講心得</a>
+        <a href="#references">參考資料</a>
+      </nav>
+      <button class="theme-btn" id="themeToggle" type="button">深色模式</button>
+    </div>
+  </header>
+
+  <section class="hero" id="top">
+    <div class="hero-wave-bg" aria-hidden="true">
+      <svg viewBox="0 0 1200 220" preserveAspectRatio="none">
+        <path class="seismo-path" fill="none" stroke="#e4715c" stroke-width="2.2"
+          d="M0,130 L120,130 L132,126 L142,134 L152,128 L162,132 L175,130
+             L210,130 L218,108 L224,154 L231,82 L238,176 L246,96 L254,158 L263,115 L272,144 L283,125 L295,133 L315,130
+             L395,130 L405,112 L414,150 L424,62 L434,195 L444,42 L455,205 L466,68 L478,182 L490,94 L503,164 L517,108 L532,150 L548,118 L565,140 L585,126 L610,131
+             L690,130 L706,102 L722,162 L738,74 L754,186 L770,84 L786,174 L802,98 L818,160 L836,112 L854,146 L874,120 L896,138 L920,127 L960,130 L1200,130" />
+        <path class="seismo-path" fill="none" stroke="#4fc1ab" stroke-width="1.4" opacity="0.7"
+          d="M0,155 L215,155 L228,142 L240,168 L252,132 L265,178 L279,145 L295,163 L315,155
+             L425,155 L440,118 L456,192 L472,110 L488,196 L505,124 L523,182 L542,135 L562,172 L584,146 L608,162 L635,155
+             L730,155 L752,126 L774,182 L796,134 L818,176 L840,142 L862,168 L886,149 L915,158 L1200,155" />
+      </svg>
+    </div>
+    <div class="hero-inner">
+      <span class="kicker">地球物理通論 · 專題演講紀錄與心得</span>
+      <h1>爆炸地震學</h1>
+      <p class="hero-sub">當大地成為證人——如何只靠地震波形，還原沒有目擊證人的爆炸與地下事件</p>
+      <p class="hero-topic">講題主軸：法醫地震學、北韓核試爆觀測、TAIGER 炸測實驗與近地表 PGV 衰減關係</p>
+
+      <div class="meta-row">
+        <span class="meta-pill">日期：2026-11-18</span>
+        <span class="meta-pill">地點：臺北市立大學（博愛校區）</span>
+        <span class="meta-pill">課程：地球物理通論（授課教師：陳達毅）</span>
+        <span class="meta-pill">形式：專題演講</span>
+      </div>
+
+      <div class="people-grid">
+        <div class="person-card">
+          <div class="avatar">梁</div>
+          <div>
+            <div class="person-role">SPEAKER · 主講人</div>
+            <div class="person-name">梁文宗 研究技師</div>
+            <div class="person-org">中央研究院地球科學研究所</div>
+          </div>
+        </div>
+        <div class="person-card">
+          <div class="avatar rec">岳</div>
+          <div>
+            <div class="person-role">AUTHOR · 紀錄與心得</div>
+            <div class="person-name">岳</div>
+            <div class="person-org">臺北市立大學 地球環境暨生物資源學系</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <div class="notice-box">
+      <strong>資料來源誠實註記：</strong>本頁整理依據公開可存取之課程作業網頁（<code>HW9</code> 參考頁第 01–03 章與摘要重點）並交叉查證公開文獻與災害史料（中研院地科所官網、2014 高雄氣爆公開紀錄、北韓核試監測方法）。由於 <code>ee-class</code> 原始講義連結（doc 236286）需登入權限無法直接讀取，<strong>第 04 章之 PGV 迴歸常數並未自行杜撰</strong>；演講日期（<code>2026-11-18</code>）與部分簡稱文獻（<code>Wang et al., 2011</code>、<code>Witek et al., 2014</code>）亦建議提交前對照原講義封面與書目核對。
+    </div>
+
+    <!-- OVERVIEW -->
+    <section id="overview">
+      <div class="sec-label">At a Glance</div>
+      <h2 class="sec-title">核心摘要：四個角度看懂爆炸地震學</h2>
+      <p class="sec-intro">地震儀記錄到的振動未必只來自天然斷層錯動。當現場沒有目擊證人、或說法彼此矛盾時，可重複檢驗的地震波形便成為重建真相的客觀證據。</p>
+
+      <div class="grid-4">
+        <div class="card">
+          <div class="card-tag">01 / FORENSIC</div>
+          <h3>法醫地震學</h3>
+          <p>運用地震學分析波形訊號，重建恐怖攻擊、管線氣爆、核試爆與礦坑坍塌等事件原貌，回答「何時、何地、多大、什麼類型」。</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">02 / MONITORING</div>
+          <h3>核試爆地震觀測</h3>
+          <p>結合 m<sub>b</sub>–M<sub>s</sub> 比例、P<sub>g</sub>/L<sub>g</sub> 頻譜比、震源深度與震源機制反演，區分爆炸與天然地震；2017 年北韓核試的等向爆炸分量約占 42%。</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">03 / TAIGER</div>
+          <h3>TAIGER 炸測實驗</h3>
+          <p>2006–2009 年台灣大地動力學國際合作研究計畫，透過 10 次陸地鑽井炸測與海上震測，檢驗台灣地殼速度構造與爆炸耦合效率。</p>
+        </div>
+        <div class="card">
+          <div class="card-tag">04 / ATTENUATION</div>
+          <h3>PGV 衰減關係應用</h3>
+          <p>篩選岩盤測站資料建立近地表爆炸事件的地面最大速度（PGV）衰減關係式，並應用於回推 2014 年高雄氣爆規模（M<sub>L</sub> ≈ 2.38）。</p>
+        </div>
+      </div>
+
+      <div class="kpi-strip">
+        <div class="kpi">
+          <div class="kpi-val">6 次</div>
+          <div class="kpi-lbl">北韓地下核試（2006–2017）</div>
+          <div class="kpi-sub">體波規模 m<sub>b</sub> 4.3 增至 m<sub>b</sub> 6.3</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">10 次</div>
+          <div class="kpi-lbl">TAIGER 陸地炸測實驗</div>
+          <div class="kpi-sub">炸藥量介於 500–3,000 kg</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">42%</div>
+          <div class="kpi-lbl">2017 北韓核試 ISO 分量</div>
+          <div class="kpi-sub">總地震矩對應 M<sub>w</sub> 5.2</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-val">M<sub>L</sub> 2.38</div>
+          <div class="kpi-lbl">2014 高雄氣爆推估規模</div>
+          <div class="kpi-sub">由 PGV 衰減關係反推估算</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LECTURE NOTES -->
+    <section id="notes">
+      <div class="sec-label">Lecture Notes</div>
+      <h2 class="sec-title">演講內容紀錄</h2>
+      <p class="sec-intro">依演講投影片的六大章節整理關鍵數據、震波機制、資料處理流程與應用案例，方便複習與交叉對照。</p>
+
+      <div class="toc-pills">
+        <a class="toc-pill" href="#ch01"><span>01</span> 爆炸／法醫地震學</a>
+        <a class="toc-pill" href="#ch02"><span>02</span> 北韓核試爆觀測</a>
+        <a class="toc-pill" href="#ch03"><span>03</span> TAIGER 炸測實驗</a>
+        <a class="toc-pill" href="#ch04"><span>04</span> PGV 衰減關係建立</a>
+        <a class="toc-pill" href="#ch05"><span>05</span> 高雄氣爆實務應用</a>
+        <a class="toc-pill" href="#ch06"><span>06</span> 結論與核心觀念</a>
+      </div>
+
+      <!-- CH 01 -->
+      <article class="chapter" id="ch01">
+        <div class="chap-head">
+          <span class="chap-num">01</span>
+          <h3 class="chap-title">什麼是爆炸／法醫地震學？</h3>
+          <span class="chap-en">Explosion / Forensic Seismology</span>
+        </div>
+        <div class="callout">
+          <strong>核心定義：</strong>在沒有目擊證人的情況下，運用地震學原理分析波形訊號並抽絲剝繭，重建引起地動訊號的意外或人為事件原貌。
+        </div>
+        <p>地震儀記錄到的振動並非全都來自斷層錯動。演講引述示意圖（UCRL-TR-52000-09-3）指出，多種自然與人為事件皆可在固體地球、大氣或海洋中留下可觀測訊號；部分訊號透過地殼震波傳遞，部分則結合次聲波／聲波傳播，因此法醫監測網除了寬頻地震儀外，也會協同水下聽音器、聲波記錄與衛星觀測進行交叉判讀。</p>
+
+        <h4>八類常見地動訊號來源</h4>
+        <div class="source-grid">
+          <div class="source-chip"><span class="zh">火山活動</span><span class="en">Volcanoes</span></div>
+          <div class="source-chip"><span class="zh">大氣爆炸</span><span class="en">Atmospheric explosions</span></div>
+          <div class="source-chip"><span class="zh">意外與恐怖攻擊</span><span class="en">Accidents &amp; terrorism</span></div>
+          <div class="source-chip"><span class="zh">礦場爆破</span><span class="en">Mine blasts</span></div>
+          <div class="source-chip"><span class="zh">地震斷層錯動</span><span class="en">Earthquake faults</span></div>
+          <div class="source-chip"><span class="zh">機械振動</span><span class="en">Machinery</span></div>
+          <div class="source-chip"><span class="zh">礦坑坍塌與岩爆</span><span class="en">Mine collapse / rock bursts</span></div>
+          <div class="source-chip"><span class="zh">核子試爆</span><span class="en">Nuclear tests</span></div>
+        </div>
+
+        <h4>經典法醫地震學案例</h4>
+        <div class="case-grid">
+          <div class="case-card">
+            <div class="case-year">1998</div>
+            <div class="case-title">肯亞美國大使館恐怖攻擊</div>
+            <p class="case-desc">藉由爆炸引發的地震波訊號，協助獨立定位與辨識事件性質。</p>
+          </div>
+          <div class="case-card">
+            <div class="case-year">2000</div>
+            <div class="case-title">北海庫爾斯克號核潛艦爆炸</div>
+            <p class="case-desc">利用魚雷室水下爆炸訊號，重建事件發生時刻、位置與當量尺度。</p>
+          </div>
+          <div class="case-card">
+            <div class="case-year">2000</div>
+            <div class="case-title">美國新墨西哥州瓦斯管線爆炸</div>
+            <p class="case-desc">沿線測站記錄協助判斷爆炸點位置與能量傳播特徵。</p>
+          </div>
+          <div class="case-card">
+            <div class="case-year">2017</div>
+            <div class="case-title">南韓浦項地熱發電 M5.4 地震</div>
+            <p class="case-desc">釐清深層工程活動與誘發地震間的關聯，突顯科學證據對責任認定的意義。</p>
+          </div>
+        </div>
+      </article>
+
+      <!-- CH 02 -->
+      <article class="chapter" id="ch02">
+        <div class="chap-head">
+          <span class="chap-num">02</span>
+          <h3 class="chap-title">北韓核試爆的地震觀測（2006–2017）</h3>
+          <span class="chap-en">Monitoring DPRK Nuclear Tests</span>
+        </div>
+        <p>全面禁止核試驗條約組織（<strong>CTBTO</strong>）透過全球監測網追蹤疑似核爆訊號。依演講引用之歷史統計（NTI / CNS，2017 年更新），全球各國累計核試次數如下圖，北韓為該統計時點唯一仍在持續進行地下核試的國家。</p>
+
+        <div class="svg-box">
+          <div class="bar-chart" aria-label="各國歷史核試次數長條圖">
+            <div class="bar-row"><span class="bar-label">美國</span><div class="bar-track"><div class="bar-fill" style="width:100%"></div></div><span class="bar-val">1,054</span></div>
+            <div class="bar-row"><span class="bar-label">蘇聯</span><div class="bar-track"><div class="bar-fill" style="width:67.84%"></div></div><span class="bar-val">715</span></div>
+            <div class="bar-row"><span class="bar-label">法國</span><div class="bar-track"><div class="bar-fill" style="width:19.92%"></div></div><span class="bar-val">210</span></div>
+            <div class="bar-row"><span class="bar-label">中國</span><div class="bar-track"><div class="bar-fill" style="width:4.27%"></div></div><span class="bar-val">45</span></div>
+            <div class="bar-row"><span class="bar-label">英國</span><div class="bar-track"><div class="bar-fill" style="width:4.27%"></div></div><span class="bar-val">45</span></div>
+            <div class="bar-row"><span class="bar-label">北韓</span><div class="bar-track"><div class="bar-fill nk" style="width:0.8%"></div></div><span class="bar-val">6</span></div>
+            <div class="bar-row"><span class="bar-label">巴基斯坦</span><div class="bar-track"><div class="bar-fill" style="width:0.8%"></div></div><span class="bar-val">6</span></div>
+            <div class="bar-row"><span class="bar-label">印度</span><div class="bar-track"><div class="bar-fill" style="width:0.8%"></div></div><span class="bar-val">6</span></div>
+          </div>
+          <div class="svg-cap">各國歷史累計核試次數（資料依演講引用 NTI / CNS 2017 年統計重繪；6 次占比約 0.57%，維持 0.8% 最小可見寬度以利辨識）</div>
+        </div>
+
+        <h4>豐溪里六次核試波形與規模演變</h4>
+        <p>北韓核試場位於<strong>豐溪里（Punggye-ri）</strong>，距離約 370 km 的中國牡丹江測站（<code>IC.MDJ</code>）是關鍵區域測站，研究亦整合 KSRS、F-net、GSN、CDSN、BAT3 等測站波形。六次核試皆可在牡丹江測站清楚辨認出 P<sub>n</sub>、P<sub>g</sub>、L<sub>g</sub> 與 20 秒雷利波。</p>
+
+        <div class="svg-box">
+          <svg viewBox="0 0 680 225" role="img" aria-label="2006至2017年北韓六次核試體波規模mb柱狀圖">
+            <line x1="60" y1="25" x2="60" y2="178" stroke="currentColor" stroke-opacity="0.3" />
+            <line x1="60" y1="178" x2="650" y2="178" stroke="currentColor" stroke-opacity="0.3" />
+            <!-- Y ticks: y = 178 - (mb - 3.5) * 51 -->
+            <g font-size="11" fill="currentColor" opacity="0.7" font-family="ui-monospace,monospace">
+              <line x1="56" y1="152.5" x2="650" y2="152.5" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+              <text x="50" y="156.5" text-anchor="end">4.0</text>
+              <line x1="56" y1="101.5" x2="650" y2="101.5" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+              <text x="50" y="105.5" text-anchor="end">5.0</text>
+              <line x1="56" y1="50.5" x2="650" y2="50.5" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>
+              <text x="50" y="54.5" text-anchor="end">6.0</text>
+            </g>
+            <!-- Bars -->
+            <g font-family="ui-monospace,monospace" text-anchor="middle">
+              <rect x="88" y="137.2" width="56" height="40.8" rx="4" fill="var(--navy)"/>
+              <text x="116" y="131" font-size="12" font-weight="700" fill="var(--navy)">4.3</text>
+              <text x="116" y="196" font-size="11" fill="currentColor" opacity="0.85">2006/10/09</text>
+              <text x="116" y="211" font-size="10" fill="currentColor" opacity="0.6">第 1 次</text>
+
+              <rect x="182" y="116.8" width="56" height="61.2" rx="4" fill="var(--navy)"/>
+              <text x="210" y="110" font-size="12" font-weight="700" fill="var(--navy)">4.7</text>
+              <text x="210" y="196" font-size="11" fill="currentColor" opacity="0.85">2009/05/25</text>
+              <text x="210" y="211" font-size="10" fill="currentColor" opacity="0.6">第 2 次</text>
+
+              <rect x="276" y="96.4" width="56" height="81.6" rx="4" fill="var(--navy)"/>
+              <text x="304" y="90" font-size="12" font-weight="700" fill="var(--navy)">5.1</text>
+              <text x="304" y="196" font-size="11" fill="currentColor" opacity="0.85">2013/02/12</text>
+              <text x="304" y="211" font-size="10" fill="currentColor" opacity="0.6">第 3 次</text>
+
+              <rect x="370" y="96.4" width="56" height="81.6" rx="4" fill="var(--navy)"/>
+              <text x="398" y="90" font-size="12" font-weight="700" fill="var(--navy)">5.1</text>
+              <text x="398" y="196" font-size="11" fill="currentColor" opacity="0.85">2016/01/06</text>
+              <text x="398" y="211" font-size="10" fill="currentColor" opacity="0.6">第 4 次</text>
+
+              <rect x="464" y="86.2" width="56" height="91.8" rx="4" fill="var(--navy)"/>
+              <text x="492" y="80" font-size="12" font-weight="700" fill="var(--navy)">5.3</text>
+              <text x="492" y="196" font-size="11" fill="currentColor" opacity="0.85">2016/09/09</text>
+              <text x="492" y="211" font-size="10" fill="currentColor" opacity="0.6">第 5 次</text>
+
+              <rect x="558" y="35.2" width="56" height="142.8" rx="4" fill="var(--accent)"/>
+              <text x="586" y="29" font-size="12" font-weight="800" fill="var(--accent)">6.3</text>
+              <text x="586" y="196" font-size="11" font-weight="700" fill="var(--accent)">2017/09/03</text>
+              <text x="586" y="211" font-size="10" fill="var(--accent)">第 6 次 (Mw 5.2)</text>
+            </g>
+          </svg>
+          <div class="svg-cap">2006–2017 年北韓六次地下核試之體波規模 m<sub>b</sub>（縱軸起點 3.5，2017/09/03 為歷次最大）</div>
+        </div>
+
+        <h4>核試爆與天然地震的五項鑑別指標</h4>
+        <div class="angle-grid">
+          <div class="angle-card">
+            <span class="code">A · MAGNITUDE</span>
+            <h5>m<sub>b</sub> vs. M<sub>s</sub></h5>
+            <p>相同體波規模下，核爆產生的表面波規模 M<sub>s</sub> 偏低，常落在經驗篩選線 <code>M<sub>s</sub> = 1.25 m<sub>b</sub> − 2.2</code> 下方。</p>
+          </div>
+          <div class="angle-card">
+            <span class="code">B · SPECTRAL RATIO</span>
+            <h5>P<sub>g</sub>/L<sub>g</sub> 頻譜比</h5>
+            <p>爆炸膨脹震源激發較強 P 波，高頻段 <code>log<sub>10</sub>(P<sub>g</sub>/L<sub>g</sub>)</code> 明顯高於以剪力錯動為主的天然地震。</p>
+          </div>
+          <div class="angle-card">
+            <span class="code">C · DEPTH</span>
+            <h5>震源深度</h5>
+            <p>核試爆極淺（2017 反演假設約 1 km）；天然構造地震多分布於地殼較深處或板塊界面。</p>
+          </div>
+          <div class="angle-card">
+            <span class="code">D · MODELING</span>
+            <h5>震源機制反演</h5>
+            <p>多測站長週期波形與 P 波極性聯合反演顯示，爆炸事件具有顯著等向分量（ISO），而非純雙力偶（DC）。</p>
+          </div>
+          <div class="angle-card">
+            <span class="code">E · OTHERS</span>
+            <h5>其他輔助特徵</h5>
+            <p>包含波形尖銳度、頻率成分、體波／表面波能量分配，以及與鄰近背景天然地震的同站比對。</p>
+          </div>
+        </div>
+
+        <h4>案例解碼：2017 年 9 月 3 日北韓核試震源反演</h4>
+        <p>UC Berkeley 團隊採用 <strong>Nayak &amp; Dreger (2015)</strong> 聯合反演架構，結合 <code>BJT</code>、<code>HIA</code>、<code>MDJ</code>、<code>INCN</code> 等測站的長週期（<code>0.02–0.05 Hz</code>）完整波形與 34 個遠震 P 波極性進行解算，變異數縮減率（variance reduction）達 <strong>70.3%</strong>，在 Hudson et al. (1989) 震源類型圖上明確落於偏離偏量線的爆炸象限。</p>
+
+        <div class="svg-box" style="display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2rem;">
+          <svg viewBox="0 0 210 210" style="max-width:205px;" role="img" aria-label="2017年北韓核試震源分量圓環圖：ISO 42%、DC 34%、CLVD 24%">
+            <!-- r=70, circumference = 439.82 -->
+            <circle cx="105" cy="105" r="70" fill="none" stroke="var(--accent)" stroke-width="26" stroke-dasharray="184.72 439.82" transform="rotate(-90 105 105)"/>
+            <circle cx="105" cy="105" r="70" fill="none" stroke="var(--navy)" stroke-width="26" stroke-dasharray="149.54 439.82" stroke-dashoffset="-184.72" transform="rotate(-90 105 105)"/>
+            <circle cx="105" cy="105" r="70" fill="none" stroke="var(--teal)" stroke-width="26" stroke-dasharray="105.56 439.82" stroke-dashoffset="-334.26" transform="rotate(-90 105 105)"/>
+            <text x="105" y="100" text-anchor="middle" font-family="ui-monospace,monospace" font-size="22" font-weight="800" fill="currentColor">42%</text>
+            <text x="105" y="120" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72">ISO 爆炸分量</text>
+          </svg>
+          <div style="font-size:0.92rem; line-height:1.9;">
+            <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--accent);margin-right:8px;"></span><strong>ISO 等向分量：42%</strong>（M<sub>w</sub> 4.95；3.36 × 10<sup>23</sup> dyne·cm）</div>
+            <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--navy);margin-right:8px;"></span><strong>DC 雙力偶分量：34%</strong></div>
+            <div><span style="display:inline-block;width:12px;height:12px;border-radius:3px;background:var(--teal);margin-right:8px;"></span><strong>CLVD 補償線性向量偶極：24%</strong></div>
+            <div style="margin-top:0.5rem; font-family:var(--mono); font-size:0.84rem; color:var(--ink-muted);">
+              總地震矩：7.94 × 10<sup>23</sup> dyne·cm (M<sub>w</sub> 5.2) · 體波規模 m<sub>b</sub> 6.3
+            </div>
+          </div>
+        </div>
+
+        <h4>區域地震波相示意圖（P<sub>g</sub>、P<sub>n</sub> 與 L<sub>g</sub>）</h4>
+        <div class="svg-box">
+          <svg viewBox="0 0 680 215" role="img" aria-label="區域波相地殼傳播剖面示意圖">
+            <rect x="20" y="34" width="640" height="96" fill="var(--crust-fill)" stroke="var(--crust-stroke)" />
+            <rect x="20" y="130" width="640" height="62" fill="var(--mantle-fill)" stroke="var(--mantle-stroke)" />
+            <line x1="20" y1="130" x2="660" y2="130" stroke="var(--navy)" stroke-width="2.2" stroke-dasharray="6 4"/>
+            <!-- Labels -->
+            <text x="34" y="54" font-size="11.5" font-weight="700" fill="var(--navy)">Crust 地殼</text>
+            <text x="34" y="124" font-size="10.5" font-weight="700" fill="var(--navy)">MOHO 莫荷不連續面</text>
+            <text x="34" y="178" font-size="11.5" font-weight="700" fill="var(--mantle-ink)">Upper Mantle 上部地函</text>
+            <!-- Source & Receiver -->
+            <polygon points="95,40 105,58 85,58" fill="var(--accent)"/>
+            <text x="95" y="25" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--accent)">Source 爆炸震源</text>
+            <polygon points="585,34 576,18 594,18" fill="var(--teal)"/>
+            <text x="585" y="12" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--teal)">Receiver 測站</text>
+            <!-- Pg direct wave -->
+            <path d="M95,48 Q340,65 585,34" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+            <text x="338" y="56" text-anchor="middle" font-size="11" font-weight="700" fill="var(--accent)">Pg / Sg（地殼直達波）</text>
+            <!-- Pn head wave -->
+            <polyline points="95,48 180,136 500,136 585,34" fill="none" stroke="var(--navy)" stroke-width="2.4"/>
+            <text x="340" y="153" text-anchor="middle" font-size="11" font-weight="700" fill="var(--navy)">Pn（沿莫荷面下方折射的頭波）</text>
+            <!-- Lg guided wave -->
+            <polyline points="95,48 160,129 225,35 290,129 355,35 420,129 485,35 545,129 585,34" fill="none" stroke="var(--teal)" stroke-width="2.2" stroke-dasharray="3 2"/>
+            <text x="340" y="96" text-anchor="middle" font-size="11" font-weight="700" fill="var(--teal)">Lg（地殼波導內多次反射剪力波 ≈ 3.5 km/s）</text>
+          </svg>
+          <div class="svg-cap">區域距離（約 120–2,000 km）常見之波相路徑示意圖（非依真實比例繪製）</div>
+        </div>
+
+        <h4>P<sub>g</sub> vs. L<sub>g</sub> 頻譜比法實作五步驟</h4>
+        <ol class="steps">
+          <li><strong>選取寬頻三分量波形：</strong>以 <code>IU.YAK</code>（距事件約 2,303 km）為例，檢視垂直、徑向與切向紀錄。</li>
+          <li><strong>帶通濾波：</strong>保留約 <code>0.25–5 Hz</code> 頻段，清楚標定 P 波、S 波與 L<sub>g</sub> 波到時。</li>
+          <li><strong>界定分析時窗：</strong>P<sub>g</sub> 取 P 波到時後約 <code>25 秒</code>；L<sub>g</sub> 依區域視速度界定（本區常用 <code>2.8–3.5 km/s</code>）。</li>
+          <li><strong>重疊時窗頻譜平均：</strong>子時窗採 <code>50% 重疊</code>計算頻譜並疊加平均，壓低隨機雜訊起伏。</li>
+          <li><strong>比對 <code>log<sub>10</sub>(P<sub>g</sub>/L<sub>g</sub>)</code>：</strong>依 Taylor (1996) 結果，爆炸約落在 +0.3 至 +0.6，而天然地震接近 0；套用 Kim &amp; Richards (2007) 之牡丹江測站三分量分析架構亦能清楚區隔 2017 年北韓核試與天然地震。</li>
+        </ol>
+
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>區域</th><th>L<sub>g</sub> 視速度範圍（km/s）</th><th>文獻依據</th></tr></thead>
+            <tbody>
+              <tr><td>美國</td><td class="mono">3.0 – 3.6</td><td>Taylor (1996)</td></tr>
+              <tr><td>日本</td><td class="mono">2.8 – 3.5</td><td>Furumura, Hong, &amp; Kennett (2014)</td></tr>
+              <tr><td>中國</td><td class="mono">3.0 – 3.6</td><td>Zhao et al. (2010)</td></tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h4>噪訊限制與 20 秒雷利波非單調衰減</h4>
+        <p><strong>距離越遠未必越有利：</strong>比較 <code>KS.SEO2</code>（463 km）、<code>IU.YSS</code>（1,261 km）、<code>IC.ENH</code>（2,142 km）與 <code>IC.KMI</code>（3,019 km）可見，隨距離拉長，高頻訊號大幅衰減、噪訊相對抬升，可用的頻譜比頻寬愈來愈窄，處理前必須先確認訊噪比（SNR）。</p>
+        <p><strong>20 秒表面雷利波與構造效應：</strong>2017/09/03 事件頻譜在 <code>f = 0.05 Hz（T = 20 s）</code> 具顯著峰值，高斯濾波後測得群速度約 <code>U ≈ 3.35 km/s</code>。但振幅隨距離並非單調遞減，在 <strong>900–1,100 km</strong> 附近出現相對偏大的振幅——這源自日本海下方速度構造的不均質性：高速異常區造成波前<em>散焦</em>，低速異常區造成<em>聚焦</em>，如同光波穿過透鏡般改變能量分布（參考 Furumura, Hong, &amp; Kennett, 2014；演講另引述 Witek et al., 2014）。</p>
+      </article>
+
+      <!-- CH 03 -->
+      <article class="chapter" id="ch03">
+        <div class="chap-head">
+          <span class="chap-num">03</span>
+          <h3 class="chap-title">TAIGER 炸測實驗（2006–2009）</h3>
+          <span class="chap-en">TAiwan Integrated GEodynamic Research</span>
+        </div>
+        <p><strong>TAIGER</strong>（台灣大地動力學國際合作研究計畫）結合海上多頻道震測（研究船 <em>RV Marcus Langseth</em> 搭配氣槍 air gun）、2009 年海陸聯測，以及 2008 年共 10 次陸地鑽井炸測（埋設炸藥後覆蓋角礫石），並以檢波器與 Texan（<code>Reftek RT125</code>）記錄器密集布測，解析台灣造山帶的地殼結構。</p>
+
+        <h4>互動散佈圖與表格：10 次陸地炸測（炸藥量 vs. CWB M<sub>L</sub>）</h4>
+        <div class="filter-bar" role="group" aria-label="篩選測線">
+          <button class="pill-btn active" data-line="ALL" type="button">全部測點（10）</button>
+          <button class="pill-btn" data-line="N" type="button">北測線 N（5）</button>
+          <button class="pill-btn" data-line="S" type="button">南測線 S（5）</button>
+        </div>
+
+        <div class="svg-box">
+          <svg id="taigerPlot" viewBox="0 0 680 340" role="img" aria-label="TAIGER炸測炸藥量與區域規模ML散佈圖"></svg>
+          <div class="svg-cap" id="taigerHoverInfo">提示：滑鼠移至或點擊圓點，或切換上方測線按鈕（S2 與 N1 均為 750 kg，圖上已做微量水平錯開以免圓點重疊）。</div>
+        </div>
+
+        <div class="table-wrap">
+          <table id="taigerTable">
+            <thead>
+              <tr><th>炸測點</th><th>測線</th><th>炸藥量（kg）</th><th>CWB M<sub>L</sub></th><th>觀察備註</th></tr>
+            </thead>
+            <tbody></tbody>
+          </table>
+        </div>
+
+        <h4>為何炸藥量 ≠ 規模？影響能量轉換五要素（Bath, 1979）</h4>
+        <div class="angle-grid">
+          <div class="angle-card"><span class="code">YIELD</span><h5>當量</h5><p>炸藥量愈大，理論可轉換的震波能量越高，但非唯一變數。</p></div>
+          <div class="angle-card"><span class="code">DEPTH</span><h5>爆炸深度</h5><p>埋設愈深、封閉愈佳，轉換效率越高；TAIGER 以鑽井覆蓋角礫石提升約束。</p></div>
+          <div class="angle-card"><span class="code">MEDIUM</span><h5>炸點介質</h5><p>花崗岩、岩鹽等堅硬緻密介質轉換效率顯著高於鬆散沉積物。</p></div>
+          <div class="angle-card"><span class="code">COUPLING</span><h5>耦合程度</h5><p>炸藥與井壁接觸緊實與否，直接決定能量能否有效灌入岩體。</p></div>
+          <div class="angle-card"><span class="code">ENERGY BUDGET</span><h5>能量去向</h5><p>大部分化學能消耗於光、熱、聲波與圍岩破裂，真正轉為地震波者僅占小部分。</p></div>
+        </div>
+
+        <h4>資料處理第一步：去除儀器響應</h4>
+        <p>地震儀原始輸出為數位計數值（count），必須在頻率域中移除儀器響應 <code>I(ω)</code>，才能還原真實地面速度或位移波形：</p>
+        <div class="formula-box">
+          Z(ω) = S(ω) · E(ω) · a(ω) · I(ω) = u(ω) · I(ω)
+          <div class="formula-cap">S(ω)：震源項 ｜ E(ω)：地球介質／路徑響應 ｜ a(ω)：場址效應 ｜ I(ω)：儀器響應 ｜ u(ω)：真實地面運動</div>
+        </div>
+      </article>
+
+      <!-- CH 04 -->
+      <article class="chapter" id="ch04">
+        <div class="chap-head">
+          <span class="chap-num">04</span>
+          <h3 class="chap-title">近地表爆炸 PGV 衰減關係式的建立</h3>
+          <span class="chap-en">PGV Attenuation Relation</span>
+        </div>
+        <div class="callout">
+          <strong>內容完整性註記：</strong>因 <code>ee-class</code> 投影片（doc 236286）需登入權限無法直接檢視，且參考頁預覽截斷於第 03 章中段，以下僅記錄<strong>確認成立的方法架構與原理</strong>，不自行填入未經確認的迴歸常數或假設係數。
+        </div>
+        <p>建立近地表爆炸事件之地面最大速度（<strong>PGV</strong>, Peak Ground Velocity）衰減關係式時，核心步驟包含：</p>
+        <ol class="steps">
+          <li><strong>篩選岩盤測站資料：</strong>減少沖積層或軟弱土層造成的場址放大效應 <code>a(ω)</code>，確保能量衰減主要反映震源大小與傳播距離。</li>
+          <li><strong>還原真實地面速度：</strong>扣除儀器響應 <code>I(ω)</code> 並完成濾波與雜訊檢核，擷取各測站三分量之最大速度值（PGV）。</li>
+          <li><strong>對數域迴歸擬合：</strong>一般地震學中 PGV 隨震源規模呈現正相關、隨距離呈對數幾何擴散與非彈性衰減；利用已知規模的 TAIGER 近地表炸測資料進行迴歸，即可獲得專屬於近地表爆炸事件的經驗衰減曲線（原投影片之精確常數、擬合殘差與 R<sup>2</sup> 待對照 ee-class 原檔補登）。</li>
+        </ol>
+      </article>
+
+      <!-- CH 05 -->
+      <article class="chapter" id="ch05">
+        <div class="chap-head">
+          <span class="chap-num">05</span>
+          <h3 class="chap-title">衰減關係式的實務應用：2014 年高雄氣爆</h3>
+          <span class="chap-en">2014 Kaohsiung Gas Explosions</span>
+        </div>
+        <div class="grid-2">
+          <div class="card" style="box-shadow:none;">
+            <div class="card-tag">INCIDENT OVERVIEW</div>
+            <h3>事件背景（公開資料查證）</h3>
+            <p style="margin-bottom:0.5rem;"><strong>時間：</strong>2014 年 7 月 31 日深夜（約 23:56 後發生連環氣爆，至 8 月 1 日凌晨 2 時後告一段落）</p>
+            <p style="margin-bottom:0.5rem;"><strong>地點：</strong>高雄市前鎮區、苓雅區（凱旋三路、二聖路、三多一路、一心一路一帶）</p>
+            <p style="margin-bottom:0.5rem;"><strong>管線與成因：</strong>1986 年中油受民間石化業者委託埋設之 4 吋丙烯管線，事發時由華運倉儲輸送至李長榮化工大社廠；因不當包覆於排水箱涵內長期受水氣鏽蝕破孔，大量液態丙烯外洩汽化並沿雨水下水道擴散後引爆。</p>
+            <p><strong>災情：</strong>波及範圍達 6 公里（其中約 4.4 公里市區道路被摧毀），依高雄地檢署起訴書造成 32 人死亡、321 人受傷。</p>
+          </div>
+          <div class="card" style="box-shadow:none; border-color: var(--accent);">
+            <div class="card-tag" style="color:var(--accent);">SEISMOLOGICAL APPLICATION</div>
+            <h3>法醫地震學反推區域規模</h3>
+            <p style="margin-bottom:0.65rem;">不同於天然構造地震，地表管線氣爆的震源極淺且以膨脹衝擊波為主，若直接套用天然地震規模公式可能產生系統偏差。</p>
+            <p style="margin-bottom:0.75rem;">梁老師團隊將上述<strong>以 TAIGER 岩盤測站建立的近地表爆炸 PGV 衰減關係式</strong>套用於高雄氣爆的鄰近測站波形紀錄，反推出此事件的等效區域規模：</p>
+            <div style="font-family:var(--mono); font-size:1.85rem; font-weight:800; color:var(--accent);">M<sub>L</sub> ≈ 2.38</div>
+          </div>
+        </div>
+      </article>
+
+      <!-- CH 06 -->
+      <article class="chapter" id="ch06">
+        <div class="chap-head">
+          <span class="chap-num">06</span>
+          <h3 class="chap-title">結論與核心觀念</h3>
+          <span class="chap-en">Key Takeaways</span>
+        </div>
+        <div class="grid-2">
+          <div class="card" style="box-shadow:none; background:var(--surface-alt);">
+            <h3>一、地下構造會扭曲距離衰減</h3>
+            <p>2017 年北韓核試產生的 20 秒雷利波在相近距離下呈現明顯空間振幅差異（如 900–1,100 km 的異常放大），說明日本海下方高速／低速構造的散焦與聚焦效應不能被單一均質模型忽略。</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt);">
+            <h3>二、耦合條件主導爆炸震波效率</h3>
+            <p>TAIGER 實驗證明「炸藥多 ≠ 規模大」：深度、岩性、耦合與能量耗散（光、熱、聲、破裂）共同決定有多少能量真正轉換成可被測站記錄的地震波。</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt);">
+            <h3>三、多維判準缺一不可</h3>
+            <p>辨別天然地震與人為爆炸不能只靠單一指標，必須綜合 m<sub>b</sub>–M<sub>s</sub> 分布、P<sub>g</sub>/L<sub>g</sub> 高頻頻譜比（並先過濾低 SNR 測站）、深度約束與震源機制 ISO 分量反演。</p>
+          </div>
+          <div class="card" style="box-shadow:none; background:var(--surface-alt);">
+            <h3>四、台灣本土資料庫的公共價值</h3>
+            <p>將 TAIGER 等主動震源實驗資料轉化為近地表 PGV 衰減經驗式，能讓地震觀測網在公安災害（如 2014 高雄氣爆）發生時提供客觀、可量化的鑑識證據。</p>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- INTERACTIVE LAB -->
+    <section id="interactive">
+      <div class="sec-label">Interactive Lab</div>
+      <h2 class="sec-title">互動試算與判別工具</h2>
+      <p class="sec-intro">利用演講中確認的公式與視速度區間，親手測試核爆篩選線與區域測站 L<sub>g</sub> 分析時窗。</p>
+
+      <div class="tool-grid">
+        <!-- Tool 1: mb-Ms discriminator -->
+        <div class="card">
+          <div class="card-tag">TOOL 01 · SCREENING LINE</div>
+          <h3>m<sub>b</sub>–M<sub>s</sub> 核爆篩選線試算</h3>
+          <p style="margin-bottom:0.8rem;">依據篩選公式 <code>M<sub>s</sub> = 1.25 m<sub>b</sub> − 2.2</code>，調整體波與表面波規模，觀察測點落於哪一側。</p>
+
+          <div class="slider-group">
+            <div class="slider-head"><span>體波規模 m<sub>b</sub></span><span class="mono" id="mbVal">5.50</span></div>
+            <input type="range" id="mbRange" min="3.5" max="7.0" step="0.05" value="5.50" />
+          </div>
+          <div class="slider-group">
+            <div class="slider-head"><span>表面波規模 M<sub>s</sub></span><span class="mono" id="msVal">4.20</span></div>
+            <input type="range" id="msRange" min="1.5" max="7.0" step="0.05" value="4.20" />
+          </div>
+
+          <svg id="mbMsPlot" viewBox="0 0 380 230" style="width:100%;height:auto;background:var(--surface-alt);border-radius:8px;border:1px solid var(--border);" role="img" aria-label="mb與Ms篩選線散佈圖"></svg>
+          <div id="mbMsVerdict" class="verdict exp"></div>
+        </div>
+
+        <!-- Tool 2: Lg window calculator -->
+        <div class="card">
+          <div class="card-tag">TOOL 02 · PHASE WINDOW</div>
+          <h3>區域波相到時與 L<sub>g</sub> 時窗計算</h3>
+          <p style="margin-bottom:0.75rem;">輸入震央距，依演講引用之區域群／視速度計算 20 秒雷利波到時與 L<sub>g</sub> 擷取時窗。</p>
+
+          <label for="distInput" style="font-size:0.85rem;font-weight:600;display:block;margin-bottom:0.25rem;">震央距離（km）</label>
+          <input type="number" id="distInput" min="50" max="4000" step="10" value="463" />
+
+          <div class="preset-row">
+            <button class="preset-btn" data-d="370" type="button">MDJ 370km</button>
+            <button class="preset-btn" data-d="463" type="button">KS.SEO2 463km</button>
+            <button class="preset-btn" data-d="1261" type="button">IU.YSS 1261km</button>
+            <button class="preset-btn" data-d="2142" type="button">IC.ENH 2142km</button>
+            <button class="preset-btn" data-d="2303" type="button">IU.YAK 2303km</button>
+            <button class="preset-btn" data-d="3019" type="button">IC.KMI 3019km</button>
+          </div>
+
+          <div class="calc-out" id="calcOut"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- QUIZ -->
+    <section id="quiz">
+      <div class="sec-label">Self-Check Quiz</div>
+      <h2 class="sec-title">重點小測驗（5 題）</h2>
+      <p class="sec-intro">點擊選項即可檢視解答與簡短解析。</p>
+      <div id="quizContainer"></div>
+      <div class="quiz-score-bar">
+        <span id="quizScoreText">已完成 0 / 5 題｜得分：0</span>
+        <button class="pill-btn" id="resetQuiz" type="button">重新作答</button>
+      </div>
+    </section>
+
+    <!-- REFLECTION -->
+    <section id="reflection">
+      <div class="sec-label">Reflection</div>
+      <h2 class="sec-title">演講心得：當波形變成無法說謊的證據</h2>
+
+      <div class="essay">
+        <div class="essay-meta">
+          <span>撰寫：岳（臺北市立大學 地球環境暨生物資源學系）</span>
+          <span>對應課程：地球物理通論（梁文宗研究技師專題演講）</span>
+          <span>日期：2026 年 11 月演講紀錄</span>
+        </div>
+
+        <p>過去學地球物理，腦中浮現的地震波形大多只對應兩件事：板塊邊界的天然斷層錯動，以及課堂上算到頭昏的走時曲線。但聽完中研院梁文宗老師這場「爆炸地震學」演講後，最大的觀念翻轉在於：<strong>地震儀本身沒有立場，它只忠實記下地殼傳來的振動</strong>。只要懂得解讀波相、頻譜與衰減規律，無論是遠在數百公里外的地下核試、北海深處的潛艦爆炸，還是深夜撕裂馬路的高雄氣爆，都逃不過大地留下的證詞。</p>
+
+        <h3>從大鐵鎚折射實驗，反看 TAIGER 的「炸藥效率」悖論</h3>
+        <p>對我來說最直接有感的一段，是演講切回台灣本土的 TAIGER 炸測實驗。先前系上做折射震測野外實作時，我們拿著大鐵鎚敲地、沿測線拉捲尺架檢波器、用 Geode 記錄器疊加降噪，結果光是在大約 30 公尺外，環境雜訊就把鎚擊能量吃掉了，訊噪比低於門檻（12 dB）的資料只好忍痛剔除。那時候以為「會看不清楚單純是因為鐵鎚不夠大力」。</p>
+
+        <blockquote>
+          看到 TAIGER 的表格才發現，哪怕換成幾百到三千公斤的鑽井炸藥，爆炸能量一樣不會乖乖照比例變成地震波。
+        </blockquote>
+
+        <p>南部線的 <code>S1</code> 只用了 1,000 kg 炸藥，中央氣象署就測到 M<sub>L</sub> 3.02；反觀北部線的 <code>N3P</code> 塞進三倍的 3,000 kg，規模卻只有 2.67，而 <code>S3P</code> 裝了 1,500 kg 更只剩 1.78。這跟我原本直覺想像的線性關係完全不同。老師引用 Bath (1979) 拆解背後的物理：深度、圍岩剛性（花崗岩 vs. 鬆軟地層）、井壁耦合程度，再加上絕大多數能量其實都浪費在光、熱、空氣聲波與圍岩碎裂上，真正能耦合進固體地球變成地震波的份額並不多。這讓我重新理解野外實驗裡「資料品質不只是看訊號大小，而是源頭耦合加上路徑與雜訊條件的總和」。</p>
+
+        <h3>不要相信「越遠越好」與理想均質假設</h3>
+        <p>演講中處理北韓核試 P<sub>g</sub>/L<sub>g</sub> 頻譜比與 20 秒雷利波的細節，也很符合科學家該有的謹慎態度。如果只背誦教科書公式，很容易以為多抓幾個測站、隨便套一套濾波器就會得到更漂亮的統計結果；但梁老師直接把 <code>KS.SEO2</code>（463 km）一路比對到 <code>IC.KMI</code>（3,019 km），展示高頻衰減怎麼把可用頻寬越擠越窄，如果不先檢查訊噪比，算出來的比值根本毫無意義。同樣地，2017 年核試的 20 秒雷利波在 900–1,100 km 竟然「越遠反而比較大」，背後的元兇是日本海下方高速與低速構造帶所造成的散焦與聚焦。這提醒我們：在真實地球面前，任何平滑的單調衰減曲線都只是簡化模型，異常跳點往往才藏著地下構造最有趣的線索。</p>
+
+        <h3>科學家能為社會留下的，是不靠口水戰的底線</h3>
+        <p>整場演講最沉重卻也最有價值的一段，是把 TAIGER 建立起來的經驗關係回頭套用在 2014 年高雄氣爆。那場意外波及 6 公里、摧毀約 4.4 公里市區道路，並造成 32 人罹難、321 人受傷；事發當下地下管線權責與外洩過程混亂難辨，現場也沒有辦法重演一次。透過近地表爆炸專屬的 PGV 衰減關係反推出 M<sub>L</sub> ≈ 2.38，看似只是一個冰冷的數字，但它背後代表地球物理學走出象牙塔、成為公共安全與司法鑑識工具的可能。</p>
+
+        <p>這場演講對我最大的啟發是：<strong>學科工具本身決定你能看見什麼，但把證據鏈扣得夠嚴謹，才決定你能不能說服別人。</strong>不論未來是在做資料分析、跑 Python 畫圖，還是重返野外佈設測站，面對一筆異常數據時，先檢查儀器響應有沒有扣乾淨、場址跟耦合條件一不一樣、訊噪比夠不夠，比急著套公式下結論重要得多。</p>
+      </div>
+    </section>
+
+    <!-- REFERENCES -->
+    <section id="references">
+      <div class="sec-label">References</div>
+      <h2 class="sec-title">參考資料與查證來源</h2>
+      <div class="card">
+        <ul class="ref-list">
+          <li><strong>主要演講架構來源：</strong>梁文宗（中央研究院地球科學研究所研究技師），〈爆炸地震學〉，臺北市立大學《地球物理通論》專題演講（演講日期沿用參考頁 <code>HW9</code> 所記之 2026-11-18，第 01–03 章及摘要重點）。</li>
+          <li><strong>講者職稱查證：</strong>中央研究院地球科學研究所官方成員頁面（梁文宗／Liang, Wen-Tzong，研究技師）。</li>
+          <li><strong>Bath, M. (1979).</strong> <em>Introduction to Seismology</em>（影響爆炸能量轉換之當量、深度、介質與耦合因素）。</li>
+          <li><strong>Furumura, T., Hong, T.-K., &amp; Kennett, B. L. N. (2014).</strong> "Lg wave propagation in the area around Japan: observations and simulations," <em>Progress in Earth and Planetary Science</em>, 1:10.</li>
+          <li><strong>Hudson, J. A., Pearce, R. G., &amp; Rogers, R. M. (1989).</strong> Source type plot for seismic moment tensor interpretation.</li>
+          <li><strong>Kim, W.-Y., &amp; Richards, P. G. (2007).</strong> 牡丹江測站（MDJ）P<sub>g</sub>/L<sub>g</sub> 頻譜比判別 2006 年北韓核試與天然地震架構（演講後續套用至 2017 年事件）。</li>
+          <li><strong>Nayak, A., &amp; Dreger, D. S. (2015).</strong> "Source-Type-Specific Inversion of Moment Tensors," <em>Bulletin of the Seismological Society of America</em>, 105(6), 2987–3000.</li>
+          <li><strong>Taylor, S. R. (1996).</strong> 美國西部區域爆炸與地震之 P<sub>g</sub>/L<sub>g</sub> 頻譜比與 L<sub>g</sub> 視速度（3.0–3.6 km/s）。</li>
+          <li><strong>Zhao, L.-F., et al. (2010).</strong> 中國區域 L<sub>g</sub> 波視速度（3.0–3.6 km/s）。</li>
+          <li><strong>TAIGER 相關文獻：</strong>演講參考頁引述簡稱為 <em>Wang et al. (2011)</em>（完整書目待對照 <code>ee-class</code> 原講義核實）；相關公開文獻可參見 Kuo-Chen, H., Wu, F. T., Okaya, D., Huang, B.-S., &amp; Liang, W.-T. (2009), "SKS/SKKS splitting and Taiwan orogeny," <em>Geophysical Research Letters</em>, 36(12)。</li>
+          <li><strong>待核實簡稱文獻：</strong>演講參考頁另提及 <em>Witek et al. (2014)</em>，尚未核對完整篇名與期刊資訊，提交前請參照原講義投影片補全。</li>
+          <li><strong>公開事件查證：</strong>2014 年高雄氣爆時間、管線沿革、道路毀損範圍與起訴書傷亡統計（綜合公共電視《我們的島》與高雄氣爆事故公開紀錄）；CTBTO 與 NTI/CNS（2017 更新）各國核試統計。</li>
+          <li><strong>未存取資源說明：</strong>臺北市立大學 ee-class 講義網址（doc 236286）因登入權限限制未能直接讀取，如需補入第 04 章 PGV 迴歸方程式精確常數與圖表，請登入原課程平台核對。</li>
+        </ul>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    臺北市立大學 地球環境暨生物資源學系 · 地球物理通論（專題演講紀錄網頁）｜單一 UTF-8 HTML 檔案，可直接部署至 GitHub Pages
+  </footer>
+
+  <script>
+    // ===== Theme Toggle (with safe localStorage persistence) =====
+    const themeToggle = document.getElementById('themeToggle');
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '淺色模式' : '深色模式';
+      try { localStorage.setItem('explosion-seismo-theme', theme); } catch (_) {}
+    }
+    try {
+      const saved = localStorage.getItem('explosion-seismo-theme');
+      if (saved === 'dark' || saved === 'light') applyTheme(saved);
+    } catch (_) {}
+    themeToggle.addEventListener('click', () => {
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      applyTheme(isDark ? 'light' : 'dark');
+    });
+
+    // ===== Scroll Progress & Active Nav =====
+    const progressBar = document.getElementById('progress-bar');
+    const navLinks = [...document.querySelectorAll('.nav-links a')];
+    const sections = navLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+
+    window.addEventListener('scroll', () => {
+      const st = window.scrollY;
+      const dh = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (dh > 0 ? (st / dh) * 100 : 0) + '%';
+
+      let cur = sections[0]?.id;
+      for (const s of sections) {
+        if (st + 110 >= s.offsetTop) cur = s.id;
+      }
+      navLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + cur));
+    }, { passive: true });
+
+    // ===== TAIGER Data + Interactive Scatter Plot & Table =====
+    const taigerShots = [
+      { id: 'S1',  line: 'S', kg: 1000, ml: 3.02, note: '南線效率最高：1,000 kg 即達 ML 3.02' },
+      { id: 'S2',  line: 'S', kg: 750,  ml: 2.62, note: '相同 750 kg 下明顯高於 N2 (1.55)' },
+      { id: 'S3',  line: 'S', kg: 500,  ml: 1.89, note: '炸藥量最小測點' },
+      { id: 'S3P', line: 'S', kg: 1500, ml: 1.78, note: '1,500 kg 卻僅 ML 1.78，耦合差異明顯' },
+      { id: 'S4',  line: 'S', kg: 750,  ml: 2.30, note: '接近中位水準' },
+      { id: 'N1',  line: 'N', kg: 750,  ml: 2.56, note: '北線 750 kg 中表現最佳' },
+      { id: 'N2',  line: 'N', kg: 750,  ml: 1.55, note: '10 次炸測中規模最小' },
+      { id: 'N3',  line: 'N', kg: 750,  ml: 2.10, note: '750 kg 中等效率' },
+      { id: 'N3P', line: 'N', kg: 3000, ml: 2.67, note: '炸藥量最大（3,000 kg），規模卻低於 S1' },
+      { id: 'N4',  line: 'N', kg: 1000, ml: 2.43, note: '與 S1 同當量但 ML 少 0.59' }
+    ];
+
+    const taigerTbody = document.querySelector('#taigerTable tbody');
+    const taigerPlot = document.getElementById('taigerPlot');
+    const taigerInfo = document.getElementById('taigerHoverInfo');
+    let activeLine = 'ALL';
+
+    function renderTaigerTable() {
+      taigerTbody.innerHTML = '';
+      taigerShots.forEach(s => {
+        const tr = document.createElement('tr');
+        if (activeLine !== 'ALL' && s.line !== activeLine) tr.classList.add('dim-row');
+        if (s.id === 'S1' || s.id === 'N3P') tr.classList.add('row-highlight');
+        tr.innerHTML = `
+          <td><strong>${s.id}</strong></td>
+          <td><span class="badge ${s.line === 'N' ? 'badge-n' : 'badge-s'}">${s.line === 'N' ? '北測線' : '南測線'}</span></td>
+          <td class="mono">${s.kg.toLocaleString()}</td>
+          <td class="mono"><strong>${s.ml.toFixed(2)}</strong></td>
+          <td style="font-size:0.84rem;color:var(--ink-muted);">${s.note}</td>
+        `;
+        taigerTbody.appendChild(tr);
+      });
+    }
+
+    function renderTaigerPlot() {
+      const padL = 62, padR = 36, padT = 28, padB = 48;
+      const W = 680, H = 340;
+      const iw = W - padL - padR, ih = H - padT - padB;
+      const xMap = kg => padL + ((kg - 300) / 2900) * iw;
+      const yMap = ml => padT + ih - ((ml - 1.35) / 1.85) * ih;
+
+      let svg = '';
+      // Grid lines
+      [1.5, 2.0, 2.5, 3.0].forEach(v => {
+        const y = yMap(v);
+        svg += `<line x1="${padL}" y1="${y}" x2="${W - padR}" y2="${y}" stroke="currentColor" stroke-opacity="0.1" stroke-dasharray="4 4"/>`;
+        svg += `<text x="${padL - 8}" y="${y + 4}" text-anchor="end" font-size="11" fill="currentColor" opacity="0.72" font-family="ui-monospace,monospace">${v.toFixed(1)}</text>`;
+      });
+      [500, 1000, 1500, 2000, 2500, 3000].forEach(k => {
+        const x = xMap(k);
+        svg += `<line x1="${x}" y1="${padT}" x2="${x}" y2="${H - padB}" stroke="currentColor" stroke-opacity="0.09" stroke-dasharray="4 4"/>`;
+        svg += `<text x="${x}" y="${H - padB + 18}" text-anchor="middle" font-size="11" fill="currentColor" opacity="0.72" font-family="ui-monospace,monospace">${k}</text>`;
+      });
+
+      // Axes
+      svg += `<line x1="${padL}" y1="${padT}" x2="${padL}" y2="${H - padB}" stroke="currentColor" stroke-opacity="0.35"/>`;
+      svg += `<line x1="${padL}" y1="${H - padB}" x2="${W - padR}" y2="${H - padB}" stroke="currentColor" stroke-opacity="0.35"/>`;
+      svg += `<text x="${padL + iw/2}" y="${H - 10}" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600">炸藥量 Yield (kg)</text>`;
+      svg += `<text x="16" y="${padT + ih/2}" text-anchor="middle" font-size="12" fill="currentColor" font-weight="600" transform="rotate(-90 16 ${padT + ih/2})">CWB 規模 ML</text>`;
+
+      // Legend
+      svg += `<circle cx="${W - 178}" cy="20" r="6" fill="var(--navy)"/><text x="${W - 166}" y="24" font-size="11" fill="currentColor">北測線 N</text>`;
+      svg += `<circle cx="${W - 96}" cy="20" r="6" fill="var(--teal)"/><text x="${W - 84}" y="24" font-size="11" fill="currentColor">南測線 S</text>`;
+
+      // Slight horizontal visual jitter at 750 kg so S2 (2.62) and N1 (2.56) never overlap
+      const xJitter = { S2: -10, N1: 10, S4: -6, N3: 6, N2: 0, S1: 0, S3: 0, S3P: 0, N3P: 0, N4: 0 };
+      const labelCfg = {
+        S1:  { dx: 11,  dy: 4,   anchor: 'start' },
+        S2:  { dx: -11, dy: 2,   anchor: 'end'   },
+        S3:  { dx: 11,  dy: 4,   anchor: 'start' },
+        S3P: { dx: 11,  dy: 4,   anchor: 'start' },
+        S4:  { dx: -11, dy: 4,   anchor: 'end'   },
+        N1:  { dx: 11,  dy: 5,   anchor: 'start' },
+        N2:  { dx: 11,  dy: 4,   anchor: 'start' },
+        N3:  { dx: 11,  dy: 4,   anchor: 'start' },
+        N3P: { dx: -11, dy: -6,  anchor: 'end'   },
+        N4:  { dx: 11,  dy: 4,   anchor: 'start' }
+      };
+
+      taigerShots.forEach(s => {
+        const cx = xMap(s.kg) + (xJitter[s.id] || 0);
+        const cy = yMap(s.ml);
+        const show = activeLine === 'ALL' || s.line === activeLine;
+        const col = s.line === 'N' ? 'var(--navy)' : 'var(--teal)';
+        const op = show ? 1 : 0.16;
+        const cfg = labelCfg[s.id];
+        svg += `<g class="shot-pt" data-id="${s.id}" tabindex="0" role="button" aria-label="${s.id} 炸藥量 ${s.kg} 公斤 規模 ${s.ml.toFixed(2)}" style="cursor:pointer;opacity:${op}">
+          <circle cx="${cx}" cy="${cy}" r="6.8" fill="${col}" stroke="var(--surface)" stroke-width="2"/>
+          <text x="${cx + cfg.dx}" y="${cy + cfg.dy}" text-anchor="${cfg.anchor}" font-size="11" font-weight="700" font-family="ui-monospace,monospace" fill="currentColor">${s.id}</text>
+        </g>`;
+      });
+
+      taigerPlot.innerHTML = svg;
+      const showShotInfo = id => {
+        const s = taigerShots.find(x => x.id === id);
+        if (!s) return;
+        taigerInfo.innerHTML = `<strong>${s.id}</strong>（${s.line === 'N' ? '北測線' : '南測線'}）｜炸藥量 <strong>${s.kg.toLocaleString()} kg</strong> → CWB <strong>M<sub>L</sub> ${s.ml.toFixed(2)}</strong>｜${s.note}`;
+      };
+      taigerPlot.querySelectorAll('.shot-pt').forEach(g => {
+        g.addEventListener('mouseenter', () => showShotInfo(g.dataset.id));
+        g.addEventListener('click', () => showShotInfo(g.dataset.id));
+        g.addEventListener('focus', () => showShotInfo(g.dataset.id));
+      });
+    }
+
+    document.querySelectorAll('[data-line]').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('[data-line]').forEach(b => b.classList.remove('active'));
+        btn.classList.add('active');
+        activeLine = btn.dataset.line;
+        renderTaigerTable();
+        renderTaigerPlot();
+      });
+    });
+
+    renderTaigerTable();
+    renderTaigerPlot();
+
+    // ===== Tool 1: mb-Ms Discriminator =====
+    const mbRange = document.getElementById('mbRange');
+    const msRange = document.getElementById('msRange');
+    const mbVal = document.getElementById('mbVal');
+    const msVal = document.getElementById('msVal');
+    const mbMsPlot = document.getElementById('mbMsPlot');
+    const mbMsVerdict = document.getElementById('mbMsVerdict');
+
+    function updateMbMs() {
+      const mb = parseFloat(mbRange.value);
+      const ms = parseFloat(msRange.value);
+      mbVal.textContent = mb.toFixed(2);
+      msVal.textContent = ms.toFixed(2);
+
+      const lineMs = 1.25 * mb - 2.2;
+      const isExp = ms < lineMs;
+
+      const pL = 44, pR = 16, pT = 16, pB = 34;
+      const W = 380, H = 230, iw = W - pL - pR, ih = H - pT - pB;
+      const xm = v => pL + ((v - 3.5) / 3.5) * iw;
+      const ym = v => pT + ih - ((v - 1.5) / 5.5) * ih;
+
+      const x1 = xm(3.5), y1 = ym(1.25 * 3.5 - 2.2);
+      const x2 = xm(7.0), y2 = ym(1.25 * 7.0 - 2.2);
+
+      let svg = '';
+      svg += `<polygon points="${x1},${Math.min(H - pB, y1)} ${x2},${y2} ${W - pR},${H - pB} ${pL},${H - pB}" fill="var(--accent)" fill-opacity="0.12"/>`;
+      [2, 3, 4, 5, 6].forEach(v => {
+        svg += `<line x1="${pL}" y1="${ym(v)}" x2="${W - pR}" y2="${ym(v)}" stroke="currentColor" stroke-opacity="0.09"/>`;
+        svg += `<text x="${pL - 6}" y="${ym(v) + 4}" text-anchor="end" font-size="10" fill="currentColor" opacity="0.7">${v}</text>`;
+      });
+      [4, 5, 6, 7].forEach(v => {
+        svg += `<line x1="${xm(v)}" y1="${pT}" x2="${xm(v)}" y2="${H - pB}" stroke="currentColor" stroke-opacity="0.09"/>`;
+        svg += `<text x="${xm(v)}" y="${H - pB + 14}" text-anchor="middle" font-size="10" fill="currentColor" opacity="0.7">${v}</text>`;
+      });
+      svg += `<line x1="${pL}" y1="${pT}" x2="${pL}" y2="${H - pB}" stroke="currentColor" stroke-opacity="0.32"/>`;
+      svg += `<line x1="${pL}" y1="${H - pB}" x2="${W - pR}" y2="${H - pB}" stroke="currentColor" stroke-opacity="0.32"/>`;
+      svg += `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="var(--navy)" stroke-width="2" stroke-dasharray="5 3"/>`;
+      svg += `<text x="${xm(5.15)}" y="${ym(6.1)}" text-anchor="middle" font-size="10" fill="var(--teal)" font-weight="700">天然地震趨勢區</text>`;
+      svg += `<text x="${xm(5.85)}" y="${ym(2.45)}" text-anchor="middle" font-size="10" fill="var(--accent)" font-weight="700">爆炸傾向區（低 Ms）</text>`;
+
+      const px = xm(mb), py = ym(ms);
+      svg += `<circle cx="${px}" cy="${py}" r="7.5" fill="${isExp ? 'var(--accent)' : 'var(--teal)'}" stroke="var(--surface)" stroke-width="2"/>`;
+      svg += `<text x="${pL + iw/2}" y="${H - 4}" text-anchor="middle" font-size="10.5" fill="currentColor">體波規模 mb</text>`;
+      svg += `<text x="12" y="${pT + ih/2}" text-anchor="middle" font-size="10.5" fill="currentColor" transform="rotate(-90 12 ${pT + ih/2})">Ms</text>`;
+
+      mbMsPlot.innerHTML = svg;
+
+      mbMsVerdict.className = 'verdict ' + (isExp ? 'exp' : 'eq');
+      mbMsVerdict.textContent = isExp
+        ? `篩選結果：落在線下方（門檻 Ms = ${lineMs.toFixed(2)}），屬於表面波相對偏低的「疑似爆炸」區域。`
+        : `篩選結果：落在線上方（門檻 Ms = ${lineMs.toFixed(2)}），表面波能量較強，較接近天然地震趨勢（仍須搭配 Pg/Lg 與深度確認）。`;
+    }
+
+    mbRange.addEventListener('input', updateMbMs);
+    msRange.addEventListener('input', updateMbMs);
+    updateMbMs();
+
+    // ===== Tool 2: Phase Arrival & Lg Window Calculator =====
+    const distInput = document.getElementById('distInput');
+    const calcOut = document.getElementById('calcOut');
+
+    function updateCalc() {
+      const d = Math.max(10, Math.min(5000, parseFloat(distInput.value) || 463));
+      const lgLow = d / 3.5, lgHigh = d / 2.8;
+      const usLow = d / 3.6, usHigh = d / 3.0;
+      const ray20 = d / 3.35;
+      const snrHint = d <= 600
+        ? '區域近距離：高頻 P/Lg 訊噪比通常較佳'
+        : d <= 1500
+          ? '中距離：須留意地殼／海域不均質構造（如日本海聚焦效應）'
+          : '遠距離：高頻衰減顯著，可用頻譜比頻段會明顯變窄';
+
+      calcOut.innerHTML = `
+        <div class="calc-row"><span>日本／本區 L<sub>g</sub> 時窗（2.8–3.5 km/s）</span><span>${lgLow.toFixed(1)} – ${lgHigh.toFixed(1)} 秒</span></div>
+        <div class="calc-row"><span>美／中區 L<sub>g</sub> 時窗（3.0–3.6 km/s）</span><span>${usLow.toFixed(1)} – ${usHigh.toFixed(1)} 秒</span></div>
+        <div class="calc-row"><span>20 秒雷利波約略到時（U = 3.35 km/s）</span><span>${ray20.toFixed(1)} 秒</span></div>
+        <div class="calc-row"><span>L<sub>g</sub> 擷取時窗總長度（2.8–3.5 km/s）</span><span>${(lgHigh - lgLow).toFixed(1)} 秒</span></div>
+        <div style="margin-top:0.35rem;font-size:0.83rem;color:var(--ink-muted);border-top:1px solid var(--border);padding-top:0.45rem;">訊噪比提醒：${snrHint}</div>
+      `;
+    }
+
+    distInput.addEventListener('input', updateCalc);
+    document.querySelectorAll('.preset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        distInput.value = btn.dataset.d;
+        updateCalc();
+      });
+    });
+    updateCalc();
+
+    // ===== Quiz =====
+    const quizData = [
+      {
+        q: '1. 在區分地下核試爆與天然地震時，為什麼爆炸事件的 log₁₀(Pg/Lg) 頻譜比通常明顯高於天然地震？',
+        opts: [
+          'A. 爆炸以膨脹（體積變化）為主產生較強 P 波，天然地震以剪切滑動為主 S／Lg 波較強',
+          'B. 爆炸不會產生任何 P 波，只會產生 Lg 波',
+          'C. Lg 波只存在於海洋地函中，核試爆深度太深無法觸及'
+        ],
+        ans: 0,
+        exp: '爆炸屬於等向膨脹源，P 波能量強；天然地震以斷層錯動（雙力偶）為主，剪力波相對更強，故高頻段爆炸的 Pg/Lg 顯著偏高。'
+      },
+      {
+        q: '2. 2017 年 9 月 3 日北韓核試（mb 6.3, Mw 5.2）的震源反演中，等向爆炸分量（ISO）約占多少比例？',
+        opts: ['A. 12%', 'B. 42%', 'C. 88%'],
+        ans: 1,
+        exp: '依演講引述的 UC Berkeley 反演結果，ISO 42%、CLVD 24%、DC 34%，變異數縮減率約 70.3%。'
+      },
+      {
+        q: '3. 在 2017 年核試的 20 秒雷利波觀測中，為何 900–1,100 km 處反而出現偏大的振幅，而非單調衰減？',
+        opts: [
+          'A. 地球自轉產生科氏力直接放大 20 秒表面波',
+          'B. 日本海下方速度構造不均質（高速散焦／低速聚焦）造成能量重新分布',
+          'C. 儀器在該距離一定會發生數值溢位'
+        ],
+        ans: 1,
+        exp: '地下構造橫向不均質會像光學透鏡一樣導致波前散焦與聚焦，因此同距離不同方位的振幅衰減會出現空間差異。'
+      },
+      {
+        q: '4. TAIGER 炸測中，S1 使用 1,000 kg 炸藥測得 ML 3.02，而 N3P 使用 3,000 kg 卻僅 ML 2.67，主因為何？',
+        opts: [
+          'A. 炸藥量超過 2,000 kg 後震波速度會變為負值',
+          'B. 爆炸深度、周遭介質、耦合程度與非地震能量耗散不同，改變了地震波轉換效率',
+          'C. 氣象署測站無法記錄北台灣 1,000 kg 以上的事件'
+        ],
+        ans: 1,
+        exp: '依 Bath (1979)，當量之外，深度、介質與耦合都會大幅影響多少化學能真正轉化為地震波。'
+      },
+      {
+        q: '5. 梁老師團隊以 TAIGER 岩盤測站建立近地表爆炸 PGV 衰減關係式後，反推出 2014 年高雄氣爆的區域規模約為？',
+        opts: ['A. ML ≈ 0.85', 'B. ML ≈ 2.38', 'C. ML ≈ 5.40'],
+        ans: 1,
+        exp: '演講應用案例顯示，以近地表爆炸 PGV 衰減公式回推 2014 高雄氣爆的區域規模約為 ML ≈ 2.38。'
+      }
+    ];
+
+    const quizContainer = document.getElementById('quizContainer');
+    const quizScoreText = document.getElementById('quizScoreText');
+    let answered = {};
+
+    function renderQuiz() {
+      answered = {};
+      quizContainer.innerHTML = '';
+      quizData.forEach((item, idx) => {
+        const box = document.createElement('div');
+        box.className = 'quiz-item';
+        box.innerHTML = `
+          <div class="quiz-q">${item.q}</div>
+          <div class="quiz-opts">
+            ${item.opts.map((o, oi) => `<button class="quiz-opt" type="button" data-q="${idx}" data-o="${oi}">${o}</button>`).join('')}
+          </div>
+          <div class="quiz-feedback" id="qf-${idx}"></div>
+        `;
+        quizContainer.appendChild(box);
+      });
+
+      quizContainer.querySelectorAll('.quiz-opt').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const qi = parseInt(btn.dataset.q, 10);
+          const oi = parseInt(btn.dataset.o, 10);
+          if (qi in answered) return;
+          answered[qi] = oi === quizData[qi].ans;
+
+          const sibs = btn.parentElement.querySelectorAll('.quiz-opt');
+          sibs.forEach((s, si) => {
+            s.disabled = true;
+            if (si === quizData[qi].ans) s.classList.add('correct');
+            else if (si === oi) s.classList.add('wrong');
+          });
+          const fb = document.getElementById('qf-' + qi);
+          fb.textContent = (answered[qi] ? '答對！' : '答錯。') + quizData[qi].exp;
+          fb.classList.add('show');
+          updateScore();
+        });
+      });
+      updateScore();
+    }
+
+    function updateScore() {
+      const done = Object.keys(answered).length;
+      const right = Object.values(answered).filter(Boolean).length;
+      quizScoreText.textContent = `已完成 ${done} / ${quizData.length} 題｜得分：${right}`;
+    }
+
+    document.getElementById('resetQuiz').addEventListener('click', renderQuiz);
+    renderQuiz();
+  </script>
+</body>
+</html>
